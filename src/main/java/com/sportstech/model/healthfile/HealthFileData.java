@@ -120,4 +120,10 @@ public class HealthFileData extends AuditEntity {
 	@Builder.Default
 	private Double spm = 0d;
 
+	@Column(name = "client")
+	private String client;
+
+	@Column(name = "category_name")
+	private String categoryName;
+
 }
