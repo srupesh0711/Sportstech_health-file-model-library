@@ -81,4 +81,25 @@ public class FitbitDevice extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private Instant lastSyncedTime;
 
+	@Column(name = "connected_platform")
+	@JsonView(value = { Views.AppSummarized.class })
+	private String connectedPlatform;
+
+	@Column(name = "connection_time", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+	@JsonSerialize(using = InstantMillisecondSerializer.class)
+	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
+	@JsonView(value = { Views.Base.class })
+	private Instant connectionTime;
+
+	@Column(name = "disconnection_time")
+	@JsonSerialize(using = InstantMillisecondSerializer.class)
+	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
+	@JsonView(value = { Views.Base.class })
+	private Instant disconnectionTime;
+
+	@Builder.Default
+	@Column(name = "status")
+	@JsonView(value = { Views.AppDetailed.class })
+	private String status = "ACTIVE";
+
 }
