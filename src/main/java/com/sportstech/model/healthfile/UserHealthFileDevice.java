@@ -57,6 +57,16 @@ public class UserHealthFileDevice extends AuditEntity {
 
 	@Column(name = "fitbit")
 	@JsonView(value = { Views.Base.class })
-	private boolean fitbit;
+	@Builder.Default
+	private boolean fitbit = Boolean.FALSE;
+
+	@Column(name = "device_connected")
+	@JsonView(value = { Views.Base.class })
+	@Builder.Default
+	private boolean deviceConnected = Boolean.TRUE;
+
+	@Column(name = "device_name")
+	@JsonView(value = { Views.Base.class })
+	private String deviceName;
 
 }
