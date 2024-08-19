@@ -11,6 +11,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class SyncDataUpdateEventData {
 
+	private Long userId;
+
 	private String deviceName;
 
 	private String syncStatus;
