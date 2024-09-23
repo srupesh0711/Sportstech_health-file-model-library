@@ -126,4 +126,7 @@ public class HealthFileData extends AuditEntity {
 	@Column(name = "category_name")
 	private String categoryName;
 
+	@Column(name = "category_constant")
+	private String categoryConstant;
+
 }
