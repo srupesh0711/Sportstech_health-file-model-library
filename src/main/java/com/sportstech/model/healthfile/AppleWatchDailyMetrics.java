@@ -1,6 +1,8 @@
 package com.sportstech.model.healthfile;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonView;
@@ -12,6 +14,7 @@ import com.sportstech.config.serializer.InstantMillisecondSerializer;
 import com.sportstech.model.common.AuditEntity;
 import com.sportstech.model.user.User;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,6 +22,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -93,5 +97,11 @@ public class AppleWatchDailyMetrics extends AuditEntity {
 	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
 	@Column(name = "end_time")
 	private Instant endTime;
+
+	@Builder.Default
+	@OneToMany(cascade = { CascadeType.ALL, CascadeType.DETACH })
+	@JoinColumn(name = "apple_watch_daily_metrics_id")
+	@JsonView(value = { Views.Base.class })
+	private List<AppleSleepRecord> sleepRecords = new ArrayList<>();
 
 }

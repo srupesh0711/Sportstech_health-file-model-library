@@ -20,4 +20,6 @@ public class AppleWatchActivities {
 
 	private List<AppleWatchDailyMetrics> metrics;
 
+	private List<AppleSleepDataDTO> sleep;
+
 }
