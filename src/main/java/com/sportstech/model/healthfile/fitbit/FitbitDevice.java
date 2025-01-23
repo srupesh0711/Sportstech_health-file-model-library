@@ -1,4 +1,4 @@
-package com.sportstech.model.healthfile;
+package com.sportstech.model.healthfile.fitbit;
 
 import java.time.Instant;
 
