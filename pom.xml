@@ -18,7 +18,7 @@
 		<stl-config.version>0.0.31</stl-config.version>
 		<common-model-library.version>0.0.16</common-model-library.version>
 		<user-model-library.version>0.0.24</user-model-library.version>
-		<enum-model-library.version>0.0.18</enum-model-library.version>
+		<enum-model-library.version>0.0.19</enum-model-library.version>
 	</properties>
 	<dependencies>
 		<dependency>
