@@ -181,4 +181,8 @@ public class GarminDailyMetrics extends AuditEntity {
 	@JsonView(value = { Views.Base.class })
 	private int incomingDataCount;
 
+	@Column(name = "data_received_time")
+	@JsonView(value = { Views.Base.class })
+	private long dataReceivedTime;
+
 }

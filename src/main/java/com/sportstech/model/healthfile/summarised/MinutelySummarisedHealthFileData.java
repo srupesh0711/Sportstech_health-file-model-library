@@ -30,4 +30,6 @@ public class MinutelySummarisedHealthFileData extends MetricsBase {
 	@JsonView(value = { Views.Base.class })
 	private Long id;
 
+	private String source;
+
 }
