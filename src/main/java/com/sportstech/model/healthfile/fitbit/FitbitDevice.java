@@ -102,4 +102,10 @@ public class FitbitDevice extends AuditEntity {
 	@JsonView(value = { Views.AppDetailed.class })
 	private String status = "ACTIVE";
 
+	@Column(name = "token_expiry_date")
+	@JsonSerialize(using = InstantMillisecondSerializer.class)
+	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
+	@JsonView(value = { Views.Base.class })
+	private Instant tokenExpiryDate;
+
 }
