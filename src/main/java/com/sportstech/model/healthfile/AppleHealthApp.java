@@ -56,10 +56,11 @@ public class AppleHealthApp extends AuditEntity {
 	private String status = "ACTIVE";
 
 	@Column(name = "last_synced_time")
+	@Builder.Default
 	@JsonSerialize(using = InstantMillisecondSerializer.class)
 	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
 	@Patchable
-	private Instant lastSyncedTime;
+	private Instant lastSyncedTime = Instant.now();;
 
 	@Column(name = "connection_time")
 	@JsonSerialize(using = InstantMillisecondSerializer.class)
@@ -70,5 +71,12 @@ public class AppleHealthApp extends AuditEntity {
 	@JsonSerialize(using = InstantMillisecondSerializer.class)
 	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
 	private Instant disconnectionTime;
+
+	@Column(name = "last_sync_in_time")
+	@Builder.Default
+	@JsonSerialize(using = InstantMillisecondSerializer.class)
+	@JsonDeserialize(using = InstantMillisecondDeserializer.class)
+	@Patchable
+	private Instant lastSyncInTime = Instant.now();
 
 }
