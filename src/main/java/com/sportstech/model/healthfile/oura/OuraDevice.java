@@ -114,6 +114,10 @@ public class OuraDevice extends AuditEntity {
 	@Builder.Default
 	private List<UserScope> userScopes = new ArrayList<>();
 
+	@Column(name = "connected_platform")
+	@JsonView(value = { Views.Base.class })
+	private String connectedPlatform;
+
 	// Helper methods for bidirectional relationship with UserScope
 	public void addUserScope(UserScope userScope) {
 		userScopes.add(userScope);
